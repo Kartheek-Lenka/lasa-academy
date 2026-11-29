@@ -24,7 +24,7 @@ export function MobileSheet({ open, onOpenChange, links, activePath }: MobileShe
         <Dialog.Content className="fixed inset-y-0 right-0 z-[95] w-[min(340px,88vw)] overflow-y-auto border-l border-glass-border bg-bg-elev/95 p-5 shadow-glass backdrop-blur-xl focus:outline-none">
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title className="text-h3">Menu</Dialog.Title>
-            <Dialog.Close className="nav-link inline-flex h-11 w-11 justify-center">
+            <Dialog.Close className="nav-link inline-flex h-11 w-11 justify-center text-ink">
               <X size={18} aria-hidden="true" />
               <span className="sr-only">Close menu</span>
             </Dialog.Close>
@@ -60,7 +60,7 @@ export function MobileSheet({ open, onOpenChange, links, activePath }: MobileShe
             <Link
               href="/tests"
               onClick={() => onOpenChange(false)}
-              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 text-small font-medium text-on-primary no-underline shadow-[0_6px_18px_color-mix(in_srgb,var(--primary)_28%,transparent)] transition-[transform,box-shadow,background-color] duration-[250ms] ease-[var(--ease-out)] hover:-translate-y-px hover:bg-primary-hover hover:shadow-[0_10px_26px_color-mix(in_srgb,var(--primary)_36%,transparent)] active:translate-y-0"
+              className="nav-link justify-center text-small font-medium text-link"
             >
               Start free
             </Link>

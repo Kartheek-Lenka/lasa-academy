@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileSheet } from './MobileSheet';
-import { Button } from './ui/button';
 import { primaryNav } from '@/lib/data/site';
 import { cn } from '@/lib/utils';
 
@@ -54,15 +53,15 @@ export function GlassNav() {
               Log in
             </Link>
           )}
-          <Button asChild variant="glass" size="sm" className="hidden md:inline-flex">
-            <Link href="/tests">Start free</Link>
-          </Button>
+          <Link href="/tests" className="nav-link hidden px-3 font-medium text-link md:inline-flex">
+            Start free
+          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
-            className="nav-link inline-flex h-11 w-11 justify-center xl:hidden"
+            className="nav-link inline-flex h-11 w-11 justify-center text-ink xl:hidden"
           >
             <Menu size={18} aria-hidden="true" />
           </button>
