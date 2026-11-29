@@ -9,19 +9,15 @@ vi.mock('next-themes', () => ({
   useTheme: () => ({ theme: 'light', setTheme }),
 }));
 
-vi.mock('next-intl', () => ({
-  useTranslations: () => (key: string) => key,
-}));
-
 describe('ThemeToggle', () => {
   it('exposes light, dark and system controls and applies a choice', async () => {
     render(<ThemeToggle />);
 
-    expect(screen.getByRole('button', { name: 'theme: Light' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'theme: Dark' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'theme: System' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Theme: Light' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Theme: Dark' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'theme: Dark' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Theme: Dark' }));
     expect(setTheme).toHaveBeenCalledWith('dark');
   });
 });

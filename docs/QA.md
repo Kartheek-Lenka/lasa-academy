@@ -12,24 +12,27 @@ corepack pnpm exec playwright install chromium
 corepack pnpm e2e
 ```
 
-Playwright runs desktop Chromium and Pixel 5 emulation, scans `/en` and `/en/design` with axe (zero critical/serious), and checks `/api/health`.
+Playwright runs desktop Chromium and Pixel 5 emulation. It checks the English-only route tree, practice answering, a full demo test attempt, demo checkout, theme snapshots and `/api/health`. Axe scans `/`, `/design`, `/exams`, `/tests` and `/contact` for zero critical or serious violations.
 
 ## Local component checks
 
 Each shared component has:
 
-1. a colocated Vitest test (`*.test.tsx`) covering typed props, keyboard path and a11y state;
-2. a state entry on `/[locale]/design` (default, hover/focus, loading, empty, disabled, light/dark, en/te).
+1. a colocated Vitest test where interaction is relevant;
+2. a state entry on `/design` (default, hover/focus, loading, empty, disabled, light/dark).
 
-## Manual checklist (before release)
+## Flow checklist
 
-- [ ] Telugu and Hindi render correctly on Android Chrome (mid-range device, 4G) and iOS Safari.
-- [ ] No clipped Telugu ascenders/descenders at 360px width.
-- [ ] Light, dark and system themes after reload; no flash of wrong theme.
-- [ ] Keyboard-only pass over nav, theme toggle, language switcher and buttons.
-- [ ] Reduced motion enabled: route changes cross-fade, no parallax or smooth scroll.
-- [ ] Placeholders `[YOUR PRICE]`, `[CONFIRM YEAR]`, `[REAL TESTIMONIAL]` are never presented as real data.
+- [ ] Home has no language toggle and no `/en`, `/te` or `/hi` links.
+- [ ] Login with OTP `123456`, onboarding, dashboard and profile work on one device.
+- [ ] Practice answers appear in `/dashboard/practice`; they are not shown as readiness scores.
+- [ ] A demo test autosaves, submits and produces a review at `/results/[attempt]`.
+- [ ] Readiness only fills from answers actually given.
+- [ ] Demo checkout creates an order in `/orders` without asking for payment details.
+- [ ] Reduced motion enabled: no smooth scroll, no pinned sequence, short fades only.
+- [ ] Placeholders `[YOUR PRICE]`, `[CONFIRM YEAR]`, `[REAL TESTIMONIAL]` and `[CONFIRM FROM OFFICIAL NOTIFICATION]` are never presented as real data.
+- [ ] No exam date, official pattern, topper, rating or testimonial is invented.
 
-## Not yet in Phase 1
+## Production gates still required
 
-Lighthouse budgets, visual snapshots for all pages, login/onboarding/practice/exam/checkout e2e and load test of attempt autosave are added with their respective phases.
+Lighthouse budgets, real OTP/SMS verification, Razorpay webhook verification, video playback, backend persistence, consent records and load testing are added with their respective production phases.

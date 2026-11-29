@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 
@@ -14,7 +13,6 @@ const options = [
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
-  const t = useTranslations('Design');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -28,7 +26,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className,
       )}
       role="group"
-      aria-label={t('theme')}
+      aria-label="Theme"
     >
       {options.map(({ value, label, Icon }) => (
         <button
@@ -36,7 +34,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           type="button"
           onClick={() => setTheme(value)}
           aria-pressed={mounted && theme === value}
-          aria-label={`${t('theme')}: ${label}`}
+          aria-label={`Theme: ${label}`}
           className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-pill)] text-ink-muted transition-colors duration-150 hover:bg-primary-soft hover:text-ink aria-pressed:bg-primary aria-pressed:text-on-primary"
         >
           <Icon size={18} strokeWidth={1.5} aria-hidden="true" />

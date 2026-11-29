@@ -1,23 +1,25 @@
 # Lasa Academy
 
-Exam-prep platform for TG EAPCET, AP EAPCET (Engineering) and JEE Main. Physics, Chemistry, Maths · Classes 11–12 · English, Telugu, Hindi.
+English-only exam-prep demo for TG EAPCET, AP EAPCET (Engineering) and JEE Main. Physics, Chemistry and Maths · Classes 11–12.
 
-**Promise:** "Know where you stand before the exam does." Calm, honest, direct. No invented statistics, toppers, ratings or exam facts. Placeholders are marked `[YOUR PRICE]`, `[CONFIRM YEAR]`, `[REAL TESTIMONIAL]` and never rendered as data.
+**Promise:** “Know where you stand before the exam does.” Calm, honest, direct. No invented statistics, toppers, ratings, prices, dates or exam facts. Placeholders stay visible as `[YOUR PRICE]`, `[CONFIRM YEAR]`, `[REAL TESTIMONIAL]` and `[CONFIRM FROM OFFICIAL NOTIFICATION]`.
 
-## Phase 1 foundation (current)
+## What is built
 
-- Next.js 15.5.29 App Router, React 19, TypeScript strict, Tailwind CSS v4, shadcn/ui-style primitives
-- Aurora Glass tokens (light/dark/system), next/font Latin + Indic stacks
-- `next-intl` routing at `/en`, `/te`, `/hi`, per-element `lang` attributes
-- View Transitions provider + Motion `template.tsx` fallback + top progress bar
-- t3-env validation, Drizzle schema and first migration config
-- Vitest component tests, Playwright smoke + axe, contrast gate in CI
+- Next.js 15.5.29 App Router, React 19, TypeScript strict, Tailwind CSS v4, shadcn/ui-style primitives.
+- Single English route tree at `/`. Telugu/Hindi toggles, `/te`, `/hi` and `next-intl` are removed.
+- Auth.js v5 local credentials demo: any valid email, a name and OTP `123456`. No SMS is sent.
+- Practice labs, timed demo tests, autosaved attempts, result review, readiness view and activity logs.
+- Course catalogue, MDX/KaTeX sample note, pricing, demo checkout and local order records.
+- Demo boundaries for auth, payment and video live behind provider interfaces. No real payment, stream or third-party OTP is contacted.
+- Aurora Glass light/dark/system themes, Lenis smooth scrolling, Motion reveals and a GSAP pinned “how it works” section, all with reduced-motion fallbacks.
+- Vitest, Playwright + axe, contrast gate and production build checks.
 
 ## Local commands
 
 ```powershell
 corepack pnpm install
-corepack pnpm dev          # http://localhost:3000/en
+corepack pnpm dev          # http://localhost:3000
 corepack pnpm lint
 corepack pnpm typecheck
 corepack pnpm test
@@ -26,8 +28,27 @@ corepack pnpm build
 corepack pnpm e2e          # needs: corepack pnpm exec playwright install chromium
 ```
 
-Component workbench: `/en/design`, `/te/design`, `/hi/design`. Every shared component has a local visual state there and a colocated `*.test.tsx`.
+Component workbench: `/design`. It shows typography, buttons, surfaces, chips, loading, empty, theme and toast states.
 
-## Status
+## Demo data
 
-Phase 1 in progress. Phases 2–11 follow the master build prompt; see `docs/ARCHITECTURE.md`.
+All user-generated state is stored in `localStorage` on the current device:
+
+- `lasa.profile`
+- `lasa.attempts`
+- `lasa.practice`
+- `lasa.orders`
+- `lasa.draft.<testId>`
+
+Clear it from `/profile`. Sample questions and chapter names are written only to demonstrate the interface; they are not official exam material.
+
+## Production handoff
+
+Before public release, replace the demo providers and confirm real content:
+
+1. Auth.js Credentials → MSG91 OTP + Drizzle adapter.
+2. `demoPaymentProvider` → Razorpay signed order + verified webhook.
+3. `demoVideoProvider` → licensed stream provider.
+4. Prices, durations, dates, official patterns, contact details, testimonials and legal copy.
+
+See `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md` and `docs/QA.md`.

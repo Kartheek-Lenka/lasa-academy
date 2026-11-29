@@ -1,28 +1,40 @@
 # Architecture
 
-Single Next.js 15 App Router application, not a monorepo.
+Single Next.js 15 App Router application, not a monorepo. English-only, rooted at `/`.
 
 ## Layering
 
-- `src/app/[locale]` — public + app routes, i18n prefixed. Server Components by default.
+- `src/app` — public, auth, dashboard, legal and API routes. Server Components by default; interactive screens are thin clients under `src/features`.
 - `src/components` — shared global components; `ui/` holds Radix/shadcn-style primitives.
-- `src/features/<domain>` — domain features added per phase (practice, exam, payments, CMS).
-- `src/lib` — env validation, utilities, motion tokens.
-- `src/db` — Drizzle schema, client, migrations.
-- `src/content` — MDX notes and seed content (Phase 4).
-- `src/styles/globals.css` — all design tokens and global a11y fallbacks.
-- `e2e` — Playwright smoke/visual/a11y.
-- `infra` — deployment alternatives (Phase 10).
+- `src/features/<domain>` — practice, tests, results, auth, dashboard, checkout, orders, profile and contact flows.
+- `src/lib/data` — typed sample exams, subjects, questions, tests, courses, plans, FAQ and roadmap.
+- `src/lib` — env validation, local demo store, payment boundary, utilities and motion tokens.
+- `src/lib/video` — video provider boundary with a local demo implementation.
+- `src/content` — MDX notes rendered with KaTeX.
+- `src/db` — Drizzle schema, client and migrations for the future production adapter.
+- `src/styles/globals.css` — Aurora Glass tokens, component classes and accessibility fallbacks.
+- `e2e` — Playwright smoke, interaction, axe and visual checks.
 
 ## Decisions
 
-- Next.js is pinned to 15.x because the product spec fixes Next 15; `create-next-app@latest` now scaffolds Next 16 and is intentionally not used.
-- `next-intl` v4 with `middleware.ts` (not `proxy.ts`) and `setRequestLocale` for static rendering under Next 15.
-- Auth.js v5 (`next-auth@beta`) is specified by the product; the project has since joined Better Auth, so Phase 3 will document the migration path rather than silently switching stacks.
-- Tailwind v4 has no JS config; tokens are CSS variables surfaced through `@theme inline`. Components never hard-code colours or font families.
-- `next-view-transitions` provider wraps the locale layout; `template.tsx` is the reduced-motion-aware Motion fallback.
-- Drizzle connection uses `pg`; DATABASE_URL is optional during Phase 1 so local UI work needs no database. Real migrations are applied when a Postgres URL is available.
+- Next.js is pinned to `15.5.29`; `create-next-app@latest` scaffolds Next 16 and is intentionally avoided.
+- There is no i18n layer. The UI is English only; no `/en`, `/te` or `/hi` routes remain.
+- Auth.js v5 uses a local Credentials demo provider with OTP `123456`. Production swaps to MSG91 and the Drizzle adapter.
+- Payments use `demoPaymentProvider` behind `PaymentProvider`. Production adds a Razorpay adapter with verified webhooks; no UI flow changes.
+- Video uses `demoVideoProvider` behind `VideoProvider`; no stream is fetched in local demo.
+- User state is validated with Zod and persisted in localStorage. It never leaves the browser.
+- Lenis and GSAP are dynamically imported after mount. Motion reveals use `motion/react`. Reduced motion disables smooth scroll, pinned sequencing and non-essential transitions.
+- `next-view-transitions` wraps the root layout; `template.tsx` is the reduced-motion-aware Motion fallback.
+- Exam years, patterns, prices, durations and testimonials are placeholders until confirmed from authoritative sources.
+
+## Local demo flows
+
+- `/login` → demo OTP → `/onboarding` → `/dashboard`.
+- `/practice/[subject]` → local answer log → `/dashboard/practice`.
+- `/tests` → `/tests/[test]` → `/attempt/[test]` → `/results/[attempt]` → `/dashboard/readiness`.
+- `/pricing` → `/checkout?plan=...` → `/orders`.
+- `/profile` clears all local demo state.
 
 ## Gates
 
-Every phase ends with lint → typecheck → unit tests → contrast → build → browser smoke → commit. External-service phases add e2e for their own flows.
+Every phase ends with lint → typecheck → unit tests → contrast → build → browser smoke → commit.

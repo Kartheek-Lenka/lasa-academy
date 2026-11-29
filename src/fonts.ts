@@ -1,10 +1,4 @@
-import {
-  Anek_Devanagari,
-  Anek_Telugu,
-  Bricolage_Grotesque,
-  JetBrains_Mono,
-  Onest,
-} from 'next/font/google';
+import { Bricolage_Grotesque, JetBrains_Mono, Onest } from 'next/font/google';
 
 export const displayFont = Bricolage_Grotesque({
   variable: '--font-bricolage',
@@ -20,20 +14,6 @@ export const bodyFont = Onest({
   preload: true,
 });
 
-export const teluguFont = Anek_Telugu({
-  variable: '--font-anek-te',
-  subsets: ['telugu'],
-  display: 'swap',
-  preload: false,
-});
-
-export const devanagariFont = Anek_Devanagari({
-  variable: '--font-anek-dev',
-  subsets: ['devanagari'],
-  display: 'swap',
-  preload: false,
-});
-
 export const monoFont = JetBrains_Mono({
   variable: '--font-jetbrains',
   subsets: ['latin'],
@@ -41,10 +21,4 @@ export const monoFont = JetBrains_Mono({
   preload: false,
 });
 
-export const fontVariables = [
-  displayFont.variable,
-  bodyFont.variable,
-  teluguFont.variable,
-  devanagariFont.variable,
-  monoFont.variable,
-].join(' ');
+export const fontVariables = [displayFont.variable, bodyFont.variable, monoFont.variable].join(' ');

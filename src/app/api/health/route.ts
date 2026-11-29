@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { routing } from '@/i18n/routing';
 
 const querySchema = z.object({
   verbose: z.enum(['0', '1']).default('0'),
@@ -17,7 +16,8 @@ export function GET(request: Request) {
   const body = {
     status: 'ok',
     service: 'lasa-academy',
-    locales: routing.locales,
+    locale: 'en',
+    mode: 'local-demo',
   };
 
   return NextResponse.json(parsed.data.verbose === '1' ? body : { status: body.status });
