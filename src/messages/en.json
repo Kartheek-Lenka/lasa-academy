@@ -1,0 +1,48 @@
+{
+  "Meta": {
+    "title": "Lasa Academy — Know where you stand before the exam does",
+    "description": "Honest, chapter-by-step readiness for TG EAPCET, AP EAPCET and JEE Main. Practice and mock tests in English, Telugu and Hindi."
+  },
+  "Nav": {
+    "tagline": "TG & AP EAPCET · JEE Main",
+    "exams": "Exams",
+    "subjects": "Subjects",
+    "resources": "Resources",
+    "login": "Log in",
+    "startFree": "Start free"
+  },
+  "Home": {
+    "eyebrow": "TG & AP EAPCET · JEE Main",
+    "line1": "Everyone is studying.",
+    "line2": "Few know if it's working.",
+    "subtitle": "You have the videos and the notes. Lasa shows what has actually stayed, chapter by chapter, before exam day tells you the hard way.",
+    "ctaDiagnostic": "Check where I stand",
+    "ctaHow": "See how it works",
+    "sampleScreen": "Sample screen",
+    "readiness": "Your readiness",
+    "readinessNote": "Scores appear after your first test. No numbers are shown before real data exists.",
+    "placeholderYear": "[CONFIRM YEAR]"
+  },
+  "Design": {
+    "title": "Component workbench",
+    "description": "Local states for every shared component: light and dark, English and Telugu, loading and empty.",
+    "theme": "Theme",
+    "language": "Language",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "surfaces": "Surfaces",
+    "states": "States",
+    "primary": "Primary",
+    "accent": "Accent",
+    "ghost": "Ghost",
+    "glass": "Glass",
+    "selected": "Selected",
+    "disabled": "Disabled"
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "disclaimer": "Lasa Academy is not affiliated with NTA, TGCHE or APSCHE. Exam dates follow the official notification [CONFIRM YEAR].",
+    "placeholderPrice": "[YOUR PRICE]",
+    "placeholderTestimonial": "[REAL TESTIMONIAL]"
+  }
+}

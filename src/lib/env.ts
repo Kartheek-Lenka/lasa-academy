@@ -1,0 +1,57 @@
+import { createEnv } from '@t3-oss/env-nextjs';
+import { z } from 'zod';
+
+const optionalSecret = z.string().min(1).optional();
+
+export const env = createEnv({
+  server: {
+    DATABASE_URL: z.string().url().optional(),
+    AUTH_SECRET: optionalSecret,
+    AUTH_GOOGLE_ID: optionalSecret,
+    AUTH_GOOGLE_SECRET: optionalSecret,
+    MSG91_AUTH_KEY: optionalSecret,
+    MSG91_SENDER_ID: optionalSecret,
+    MSG91_TEMPLATE_ID: optionalSecret,
+    RAZORPAY_KEY_ID: optionalSecret,
+    RAZORPAY_KEY_SECRET: optionalSecret,
+    RAZORPAY_WEBHOOK_SECRET: optionalSecret,
+    BUNNY_STREAM_API_KEY: optionalSecret,
+    BUNNY_STREAM_LIBRARY_ID: optionalSecret,
+    BUNNY_STREAM_CDN_HOSTNAME: optionalSecret,
+    CF_STREAM_ACCOUNT_ID: optionalSecret,
+    CF_STREAM_API_TOKEN: optionalSecret,
+    UPSTASH_REDIS_REST_URL: z.string().url().optional(),
+    UPSTASH_REDIS_REST_TOKEN: optionalSecret,
+    RESEND_API_KEY: optionalSecret,
+    POSTHOG_KEY: optionalSecret,
+    SENTRY_DSN: optionalSecret,
+  },
+  client: {
+    NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  },
+  runtimeEnv: {
+    DATABASE_URL: process.env.DATABASE_URL,
+    AUTH_SECRET: process.env.AUTH_SECRET,
+    AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
+    AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
+    MSG91_AUTH_KEY: process.env.MSG91_AUTH_KEY,
+    MSG91_SENDER_ID: process.env.MSG91_SENDER_ID,
+    MSG91_TEMPLATE_ID: process.env.MSG91_TEMPLATE_ID,
+    RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
+    RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
+    RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET,
+    BUNNY_STREAM_API_KEY: process.env.BUNNY_STREAM_API_KEY,
+    BUNNY_STREAM_LIBRARY_ID: process.env.BUNNY_STREAM_LIBRARY_ID,
+    BUNNY_STREAM_CDN_HOSTNAME: process.env.BUNNY_STREAM_CDN_HOSTNAME,
+    CF_STREAM_ACCOUNT_ID: process.env.CF_STREAM_ACCOUNT_ID,
+    CF_STREAM_API_TOKEN: process.env.CF_STREAM_API_TOKEN,
+    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    POSTHOG_KEY: process.env.POSTHOG_KEY,
+    SENTRY_DSN: process.env.SENTRY_DSN,
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  },
+  emptyStringAsUndefined: true,
+  skipValidation: process.env.SKIP_ENV_VALIDATION === 'true',
+});
