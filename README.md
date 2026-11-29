@@ -42,6 +42,24 @@ All user-generated state is stored in `localStorage` on the current device:
 
 Clear it from `/profile`. Sample questions and chapter names are written only to demonstrate the interface; they are not official exam material.
 
+## Deploy on Vercel
+
+The repository is Vercel-ready with zero framework configuration beyond `vercel.json`:
+
+1. In Vercel, choose **Add New → Project** and import `Kartheek-Lenka/lasa-academy`.
+2. Keep the detected framework as **Next.js** and the root directory as `.`.
+3. Vercel reads these from `vercel.json`:
+   - Install command: `corepack pnpm install --frozen-lockfile`
+   - Build command: `corepack pnpm build`
+   - Output directory: `.next` (detected automatically)
+4. Optional environment variables:
+   - `AUTH_SECRET` — set a long random value in Vercel before sharing the demo publicly.
+   - `NEXT_PUBLIC_SITE_URL` — set to the deployed URL for canonical metadata.
+   - `DEMO_OTP` — defaults to `123456` if omitted.
+5. Deploy. No database, payment, SMS or video keys are needed for this local demo.
+
+Demo state lives in each browser's `localStorage`; it is not shared between visitors. This is a local demo build, not a production service.
+
 ## Production handoff
 
 Before public release, replace the demo providers and confirm real content:
