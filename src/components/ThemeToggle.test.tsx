@@ -6,18 +6,18 @@ import { ThemeToggle } from './ThemeToggle';
 const { setTheme } = vi.hoisted(() => ({ setTheme: vi.fn() }));
 
 vi.mock('next-themes', () => ({
-  useTheme: () => ({ theme: 'light', setTheme }),
+  useTheme: () => ({ theme: 'dark', resolvedTheme: 'dark', setTheme }),
 }));
 
 describe('ThemeToggle', () => {
-  it('exposes light, dark and system controls and applies a choice', async () => {
+  it('uses one button to switch away from the default dark theme', async () => {
     render(<ThemeToggle />);
 
-    expect(screen.getByRole('button', { name: 'Theme: Light' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Theme: Dark' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument();
+    const toggle = screen.getByRole('button', { name: 'Theme: Switch to light' });
+    expect(toggle).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Theme' })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Theme: Dark' }));
-    expect(setTheme).toHaveBeenCalledWith('dark');
+    await userEvent.click(toggle);
+    expect(setTheme).toHaveBeenCalledWith('light');
   });
 });

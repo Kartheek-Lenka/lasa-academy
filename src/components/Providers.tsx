@@ -7,7 +7,7 @@ import { ToastProvider } from './Toast';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
       <SessionProvider>
         <ToastProvider>{children}</ToastProvider>
       </SessionProvider>

@@ -43,18 +43,12 @@ export function GlassNav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="hidden md:inline-flex" />
-          {session ? (
-            <Link href="/dashboard" className="nav-link hidden px-3 text-small sm:inline-flex">
-              Dashboard
-            </Link>
-          ) : (
-            <Link href="/login" className="nav-link hidden px-3 text-small sm:inline-flex">
-              Log in
-            </Link>
-          )}
-          <Link href="/tests" className="nav-link hidden px-3 font-medium text-link md:inline-flex">
-            Start free
+          <ThemeToggle />
+          <Link
+            href={session ? '/dashboard' : '/login'}
+            className="relative inline-flex h-9 items-center rounded-[var(--radius-pill)] border border-glass-border glass px-3 text-caption font-medium text-ink no-underline transition-[color,transform,border-color] duration-200 ease-[var(--ease-out)] after:absolute after:-inset-1 after:content-[''] hover:-translate-y-px hover:text-link"
+          >
+            {session ? 'Dashboard' : 'Login / Signup'}
           </Link>
           <button
             type="button"
@@ -72,6 +66,8 @@ export function GlassNav() {
         onOpenChange={setMenuOpen}
         links={primaryNav}
         activePath={pathname}
+        ctaHref={session ? '/dashboard' : '/login'}
+        ctaLabel={session ? 'Dashboard' : 'Login / Signup'}
       />
     </header>
   );

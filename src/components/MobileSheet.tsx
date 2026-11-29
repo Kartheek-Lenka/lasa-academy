@@ -5,16 +5,24 @@ import { X } from 'lucide-react';
 import Link from 'next/link';
 import type { NavLink } from '@/lib/data/site';
 import { cn } from '@/lib/utils';
-import { ThemeToggle } from './ThemeToggle';
 
 interface MobileSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   links: NavLink[];
   activePath: string;
+  ctaHref: string;
+  ctaLabel: string;
 }
 
-export function MobileSheet({ open, onOpenChange, links, activePath }: MobileSheetProps) {
+export function MobileSheet({
+  open,
+  onOpenChange,
+  links,
+  activePath,
+  ctaHref,
+  ctaLabel,
+}: MobileSheetProps) {
   const isActive = (href: string) => activePath === href || activePath.startsWith(`${href}/`);
 
   return (
@@ -48,21 +56,13 @@ export function MobileSheet({ open, onOpenChange, links, activePath }: MobileShe
               </Link>
             ))}
           </nav>
-          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5">
-            <ThemeToggle className="w-fit" />
+          <div className="mt-6 border-t border-border pt-5">
             <Link
-              href="/login"
+              href={ctaHref}
               onClick={() => onOpenChange(false)}
-              className="nav-link justify-center text-small text-link"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-pill)] border border-glass-border glass text-small font-medium text-ink no-underline transition-[color,transform,border-color] duration-200 ease-[var(--ease-out)] hover:-translate-y-px hover:text-link"
             >
-              Log in
-            </Link>
-            <Link
-              href="/tests"
-              onClick={() => onOpenChange(false)}
-              className="nav-link justify-center text-small font-medium text-link"
-            >
-              Start free
+              {ctaLabel}
             </Link>
           </div>
         </Dialog.Content>

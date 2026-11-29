@@ -38,10 +38,11 @@ export function LoginForm() {
 
   return (
     <Container className="py-12">
-      <Breadcrumbs items={[{ label: 'Log in' }]} />
-      <h1 className="text-hero mt-8">Log in to the demo</h1>
+      <Breadcrumbs items={[{ label: 'Login / Signup' }]} />
+      <h1 className="text-hero mt-8">Log in or sign up</h1>
       <p className="text-body mt-4 text-ink-muted">
-        No SMS is sent in this build. Use any email and the demo code <strong>123456</strong>.
+        New here? Enter a name and any email. Use the demo code <strong>123456</strong>. No SMS is
+        sent.
       </p>
 
       <form onSubmit={handleSubmit} className="surface mt-8 max-w-lg space-y-5 p-6 md:p-8">
