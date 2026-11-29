@@ -58,6 +58,24 @@ export interface Course {
   includes: string[];
 }
 
+export interface PaperEntry {
+  id: string;
+  examId: ExamId;
+  title: string;
+  year: string;
+  note: string;
+  testId: string;
+}
+
+export interface MaterialEntry {
+  id: string;
+  title: string;
+  kind: string;
+  tone: Tone;
+  description: string;
+  href: string;
+}
+
 export interface Plan {
   id: string;
   name: string;

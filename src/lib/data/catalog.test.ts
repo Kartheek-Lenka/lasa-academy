@@ -12,6 +12,12 @@ describe('local demo content', () => {
     expect(hrefs.some((href) => /^\/(en|te|hi)(\/|$)/.test(href))).toBe(false);
   });
 
+  it('exposes previous papers and materials in the primary navigation', () => {
+    expect(primaryNav.map((link) => link.href)).toEqual(
+      expect.arrayContaining(['/papers', '/materials']),
+    );
+  });
+
   it('keeps official exam details as placeholders', () => {
     expect(exams).toHaveLength(3);
     exams.forEach((exam) => {

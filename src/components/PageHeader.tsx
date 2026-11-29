@@ -14,7 +14,7 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, description, crumbs, aside }: PageHeaderProps) {
   return (
     <div className="aurora border-b border-border">
-      <Container className="pb-14 pt-10 md:pb-20 md:pt-14">
+      <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
         <Breadcrumbs items={crumbs} />
         <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
           <div className="max-w-[62ch]">

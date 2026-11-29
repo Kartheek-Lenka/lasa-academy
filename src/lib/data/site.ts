@@ -18,13 +18,17 @@ export const primaryNav: NavLink[] = [
   { href: '/exams', label: 'Exams' },
   { href: '/subjects', label: 'Subjects' },
   { href: '/practice', label: 'Practice' },
-  { href: '/tests', label: 'Mock tests' },
+  { href: '/tests', label: 'Tests' },
+  { href: '/papers', label: 'Papers' },
+  { href: '/materials', label: 'Materials' },
   { href: '/courses', label: 'Courses' },
 ];
 
 export const footerNav: NavLink[] = [
   { href: '/about', label: 'About' },
   { href: '/roadmap', label: 'Roadmap' },
+  { href: '/papers', label: 'Previous papers' },
+  { href: '/materials', label: 'Materials' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },

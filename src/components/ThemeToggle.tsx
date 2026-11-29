@@ -22,7 +22,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 rounded-[var(--radius-pill)] glass p-1',
+        'inline-flex items-center gap-0.5 rounded-[var(--radius-pill)] glass p-0.5',
         className,
       )}
       role="group"
@@ -35,9 +35,9 @@ export function ThemeToggle({ className }: { className?: string }) {
           onClick={() => setTheme(value)}
           aria-pressed={mounted && theme === value}
           aria-label={`Theme: ${label}`}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-pill)] text-ink-muted transition-colors duration-150 hover:bg-primary-soft hover:text-ink aria-pressed:bg-primary aria-pressed:text-on-primary"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-pill)] text-ink-muted transition-[background-color,color,transform] duration-[250ms] ease-[var(--ease-out)] hover:-translate-y-px hover:bg-primary-soft hover:text-ink aria-pressed:bg-primary aria-pressed:text-on-primary"
         >
-          <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+          <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
       ))}
     </div>

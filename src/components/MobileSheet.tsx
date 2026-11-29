@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 import Link from 'next/link';
 import type { NavLink } from '@/lib/data/site';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from './ThemeToggle';
 
 interface MobileSheetProps {
   open: boolean;
@@ -14,49 +15,52 @@ interface MobileSheetProps {
 }
 
 export function MobileSheet({ open, onOpenChange, links, activePath }: MobileSheetProps) {
+  const isActive = (href: string) => activePath === href || activePath.startsWith(`${href}/`);
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[90] bg-[color-mix(in_srgb,var(--ink)_45%,transparent)] backdrop-blur-sm" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-[95] w-[min(340px,88vw)] overflow-y-auto border-l border-border bg-bg-elev p-6 shadow-glass focus:outline-none">
+        <Dialog.Content className="fixed inset-y-0 right-0 z-[95] w-[min(340px,88vw)] overflow-y-auto border-l border-glass-border bg-bg-elev/95 p-5 shadow-glass backdrop-blur-xl focus:outline-none">
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title className="text-h3">Menu</Dialog.Title>
-            <Dialog.Close className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-control-border text-ink-muted hover:text-ink">
-              <X size={20} aria-hidden="true" />
+            <Dialog.Close className="nav-link inline-flex h-11 w-11 justify-center">
+              <X size={18} aria-hidden="true" />
               <span className="sr-only">Close menu</span>
             </Dialog.Close>
           </div>
           <Dialog.Description className="text-small mt-2 text-ink-muted">
-            Move between exams, practice and your dashboard.
+            Move between exams, papers, materials and your dashboard.
           </Dialog.Description>
-          <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="mt-6 flex flex-col gap-1">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => onOpenChange(false)}
-                aria-current={activePath === link.href ? 'page' : undefined}
+                aria-current={isActive(link.href) ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-12 items-center rounded-[var(--radius-control)] px-4 text-body text-ink no-underline hover:bg-primary-soft',
-                  activePath === link.href && 'bg-primary-soft font-medium',
+                  'nav-link w-full text-body',
+                  isActive(link.href) && 'nav-link-active',
                 )}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6">
+          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5">
+            <ThemeToggle className="w-fit" />
             <Link
               href="/login"
               onClick={() => onOpenChange(false)}
-              className="inline-flex min-h-11 items-center justify-center text-small text-link no-underline"
+              className="nav-link justify-center text-small text-link"
             >
               Log in
             </Link>
             <Link
               href="/tests"
               onClick={() => onOpenChange(false)}
-              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 text-small font-medium text-on-primary no-underline"
+              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 text-small font-medium text-on-primary no-underline shadow-[0_6px_18px_color-mix(in_srgb,var(--primary)_28%,transparent)] transition-[transform,box-shadow,background-color] duration-[250ms] ease-[var(--ease-out)] hover:-translate-y-px hover:bg-primary-hover hover:shadow-[0_10px_26px_color-mix(in_srgb,var(--primary)_36%,transparent)] active:translate-y-0"
             >
               Start free
             </Link>
