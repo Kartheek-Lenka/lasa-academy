@@ -42,11 +42,11 @@ export function GlassNav() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
           <Link
             href={session ? '/dashboard' : '/login'}
-            className="relative inline-flex h-9 items-center rounded-[var(--radius-pill)] border border-glass-border glass px-3 text-caption font-medium text-ink no-underline transition-[color,transform,border-color] duration-200 ease-[var(--ease-out)] after:absolute after:-inset-1 after:content-[''] hover:-translate-y-px hover:text-link"
+            className="relative inline-flex h-8 items-center justify-center rounded-full border border-glass-border glass px-2.5 text-caption font-medium text-ink no-underline transition-[color,transform,border-color] duration-200 ease-[var(--ease-out)] after:absolute after:-inset-1 after:content-[''] hover:-translate-y-px hover:text-link"
           >
             {session ? 'Dashboard' : 'Login / Signup'}
           </Link>

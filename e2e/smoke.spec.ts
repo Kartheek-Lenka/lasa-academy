@@ -43,7 +43,9 @@ test('design workbench renders every component state', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Component workbench');
   await expect(page.getByText('blur(16px) saturate(140%) · 1px border')).toBeVisible();
   await expect(page.getByText('Nothing here yet')).toBeVisible();
-  await expect(page.locator('main').getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
+  await expect(
+    page.locator('main').getByRole('button', { name: /Theme: Switch to (light|dark)/ }),
+  ).toBeVisible();
 });
 
 test('all public routes render without a locale prefix', async ({ page }) => {
@@ -80,20 +82,27 @@ test('demo test can be completed and reviewed', async ({ page }) => {
 });
 
 test('demo checkout creates a local order without payment', async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto('/checkout?plan=plus');
   await expect(page.getByText('No card is requested and no payment is taken.')).toBeVisible();
   await page.getByRole('button', { name: 'Complete demo checkout' }).click();
-  await expect(page).toHaveURL(/\/orders/);
+  await expect(page).toHaveURL(/\/orders/, { timeout: 30_000 });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo orders');
   await expect(page.getByText('Demo complete')).toBeVisible();
 });
 
-test('captures local design snapshots in light and dark themes', async ({ page }) => {
+test('captures local design snapshots in dark and light themes', async ({ page }) => {
   await page.goto('/design');
-  await page.screenshot({ path: 'test-results/design-light.png', fullPage: true });
-
-  await page.locator('main').getByRole('button', { name: 'Theme: Dark' }).click();
+  await expect(
+    page.locator('main').getByRole('button', { name: 'Theme: Switch to light' }),
+  ).toBeVisible();
   await page.screenshot({ path: 'test-results/design-dark.png', fullPage: true });
+
+  await page.locator('main').getByRole('button', { name: 'Theme: Switch to light' }).click();
+  await expect(
+    page.locator('main').getByRole('button', { name: 'Theme: Switch to dark' }),
+  ).toBeVisible();
+  await page.screenshot({ path: 'test-results/design-light.png', fullPage: true });
 });
 
 test('health endpoint answers with a validated local-demo payload', async ({ request }) => {

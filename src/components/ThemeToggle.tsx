@@ -22,11 +22,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? 'Theme: Switch to light' : 'Theme: Switch to dark'}
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={cn(
-        'relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-pill)] border border-glass-border glass text-ink-muted transition-[color,transform] duration-200 ease-[var(--ease-out)] after:absolute after:-inset-1 after:content-[""] hover:text-ink hover:-translate-y-px',
+        'relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-glass-border glass text-ink-muted transition-[color,transform] duration-200 ease-[var(--ease-out)] after:absolute after:-inset-1 after:content-[""] hover:text-ink hover:-translate-y-px',
         className,
       )}
     >
-      {isDark ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+      {isDark ? <Moon size={14} aria-hidden="true" /> : <Sun size={14} aria-hidden="true" />}
     </button>
   );
 }
